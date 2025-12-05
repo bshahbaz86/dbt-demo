@@ -1,0 +1,110 @@
+version: 2
+
+sources:
+  - name: tpch
+    description: TPC-H benchmark data from Snowflake Sample Data
+    database: snowflake_sample_data
+    schema: tpch_sf1
+    tables:
+      - name: orders
+        description: Orders placed by customers
+        columns:
+          - name: o_orderkey
+            description: Unique identifier for each order
+            tests:
+              - unique
+              - not_null
+          - name: o_custkey
+            description: Foreign key to customer
+          - name: o_orderstatus
+            description: Status of the order (F = Fulfilled, O = Open, P = Pending)
+          - name: o_totalprice
+            description: Total price of the order
+          - name: o_orderdate
+            description: Date the order was placed
+          - name: o_orderpriority
+            description: Priority level of the order
+          - name: o_clerk
+            description: Clerk who processed the order
+          - name: o_shippriority
+            description: Shipping priority
+          - name: o_comment
+            description: Order comments
+
+      - name: lineitem
+        description: Line items within orders
+        columns:
+          - name: l_orderkey
+            description: Foreign key to orders
+          - name: l_partkey
+            description: Foreign key to parts
+          - name: l_suppkey
+            description: Foreign key to supplier
+          - name: l_linenumber
+            description: Line item sequence number within order
+          - name: l_quantity
+            description: Quantity ordered
+          - name: l_extendedprice
+            description: Extended price (quantity * list price)
+          - name: l_discount
+            description: Discount percentage
+          - name: l_tax
+            description: Tax rate
+          - name: l_returnflag
+            description: Return flag (R = Returned, A = Accepted)
+          - name: l_linestatus
+            description: Line item status (O = Open, F = Fulfilled)
+          - name: l_shipdate
+            description: Ship date
+          - name: l_commitdate
+            description: Committed delivery date
+          - name: l_receiptdate
+            description: Receipt date
+          - name: l_shipinstruct
+            description: Shipping instructions
+          - name: l_shipmode
+            description: Shipping mode
+          - name: l_comment
+            description: Line item comment
+
+      - name: customer
+        description: Customer information
+        columns:
+          - name: c_custkey
+            description: Unique identifier for customer
+          - name: c_name
+            description: Customer name
+          - name: c_address
+            description: Customer address
+          - name: c_nationkey
+            description: Foreign key to nation
+          - name: c_phone
+            description: Customer phone number
+          - name: c_acctbal
+            description: Account balance
+          - name: c_mktsegment
+            description: Market segment
+          - name: c_comment
+            description: Customer comments
+
+      - name: part
+        description: Parts inventory
+        columns:
+          - name: p_partkey
+            description: Unique identifier for part
+          - name: p_name
+            description: Part name
+          - name: p_mfgr
+            description: Manufacturer
+          - name: p_brand
+            description: Brand
+          - name: p_type
+            description: Part type
+          - name: p_size
+            description: Part size
+          - name: p_container
+            description: Container type
+          - name: p_retailprice
+            description: Retail price
+          - name: p_comment
+            description: Part comments

@@ -1,0 +1,103 @@
+version: 2
+
+models:
+  - name: daily_order_metrics
+    description: >
+      Daily aggregated order metrics demonstrating incremental processing.
+      This model efficiently processes only new or changed data on each run,
+      making it ideal for production analytics workloads.
+
+    columns:
+      - name: metric_date
+        description: The date for which metrics are calculated
+        tests:
+          - unique:
+              config:
+                severity: error
+          - not_null:
+              config:
+                severity: error
+      - name: total_orders
+        description: Total number of orders placed on this date
+        tests:
+          - not_null
+
+      - name: unique_customers
+        description: Count of unique customers who placed orders on this date
+        tests:
+          - not_null
+
+      - name: total_quantity_ordered
+        description: Total quantity of items ordered across all orders
+        tests:
+          - not_null
+
+      - name: total_extended_price
+        description: Sum of extended prices (quantity x list price) before discounts
+        tests:
+          - not_null
+
+      - name: total_discounted_price
+        description: Sum of prices after applying discounts but before tax
+        tests:
+          - not_null
+
+      - name: total_revenue
+        description: Total revenue including discounts and tax
+        tests:
+          - not_null
+
+      - name: avg_extended_price
+        description: Average extended price per line item
+        tests:
+          - not_null
+
+      - name: avg_discount_rate
+        description: Average discount rate applied across all line items
+        tests:
+          - not_null
+
+      - name: fulfilled_orders
+        description: Number of orders with status 'F' (Fulfilled)
+        tests:
+          - not_null
+
+      - name: open_orders
+        description: Number of orders with status 'O' (Open)
+        tests:
+          - not_null
+
+      - name: pending_orders
+        description: Number of orders with status 'P' (Pending)
+        tests:
+          - not_null
+
+      - name: unique_manufacturers
+        description: Count of unique manufacturers in orders for this date
+        tests:
+          - not_null
+
+      - name: unique_brands
+        description: Count of unique brands in orders for this date
+        tests:
+          - not_null
+
+      - name: avg_customer_balance
+        description: Average account balance of customers who ordered on this date
+        tests:
+          - not_null
+
+      - name: avg_days_to_ship
+        description: Average number of days between order date and ship date
+        tests:
+          - not_null
+
+      - name: avg_days_ship_to_receipt
+        description: Average number of days between ship date and receipt date
+        tests:
+          - not_null
+
+      - name: updated_at
+        description: Timestamp when this record was last updated by dbt
+        tests:
+          - not_null

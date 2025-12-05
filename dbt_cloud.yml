@@ -1,0 +1,14 @@
+version: "1"
+context:
+  active-host: "eh101.us1.dbt.com"
+  active-project: "70471823531518"
+projects:
+  - project-name: "Partner Connect Trial"
+    project-id: "70471823531518"
+    account-name: "sa-demo"
+    account-id: "70471823515164"
+    account-host: "eh101.us1.dbt.com"
+    token-name: "cloud-cli-b3dc"
+    token-value: "dbtu_OQPkpLQj7teQ6VP4kJdu1vnjkmPq4fWRZOWpV5azdsXWj4fZyg"
+
+

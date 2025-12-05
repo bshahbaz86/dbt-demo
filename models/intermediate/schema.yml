@@ -1,0 +1,102 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: Staging model for orders with standardized column names
+    columns:
+      - name: order_key
+        description: Unique identifier for each order
+      - name: customer_key
+        description: Foreign key to customer
+      - name: order_status
+        description: Status of the order (F = Fulfilled, O = Open, P = Pending)
+      - name: total_price
+        description: Total price of the order
+      - name: order_date
+        description: Date the order was placed
+      - name: order_priority
+        description: Priority level of the order
+      - name: clerk
+        description: Clerk who processed the order
+      - name: ship_priority
+        description: Shipping priority
+      - name: comment
+        description: Order comments
+
+  - name: stg_lineitem
+    description: Staging model for line items with standardized column names
+    columns:
+      - name: order_key
+        description: Foreign key to orders
+      - name: part_key
+        description: Foreign key to parts
+      - name: supplier_key
+        description: Foreign key to supplier
+      - name: line_number
+        description: Line item sequence number within order
+      - name: quantity
+        description: Quantity ordered
+      - name: extended_price
+        description: Extended price (quantity × list price)
+      - name: discount
+        description: Discount percentage
+      - name: tax
+        description: Tax rate
+      - name: return_flag
+        description: Return flag (R = Returned, A = Accepted)
+      - name: line_status
+        description: Line item status (O = Open, F = Fulfilled)
+      - name: ship_date
+        description: Ship date
+      - name: commit_date
+        description: Committed delivery date
+      - name: receipt_date
+        description: Receipt date
+      - name: ship_instruct
+        description: Shipping instructions
+      - name: ship_mode
+        description: Shipping mode
+      - name: comment
+        description: Line item comment
+
+  - name: stg_customer
+    description: Staging model for customers with standardized column names
+    columns:
+      - name: customer_key
+        description: Unique identifier for customer
+      - name: customer_name
+        description: Customer name
+      - name: address
+        description: Customer address
+      - name: nation_key
+        description: Foreign key to nation
+      - name: phone
+        description: Customer phone number
+      - name: account_balance
+        description: Account balance
+      - name: market_segment
+        description: Market segment
+      - name: comment
+        description: Customer comments
+
+  - name: stg_part
+    description: Staging model for parts with standardized column names
+    columns:
+      - name: part_key
+        description: Unique identifier for part
+      - name: part_name
+        description: Part name
+      - name: manufacturer
+        description: Manufacturer
+      - name: brand
+        description: Brand
+      - name: part_type
+        description: Part type
+      - name: size
+        description: Part size
+      - name: container
+        description: Container type
+      - name: retail_price
+        description: Retail price
+      - name: comment
+        description: Part comments
