@@ -1,5 +1,11 @@
 version: 2
 
+groups:
+  - name: finance
+    owner:
+      name: Finance Analytics
+      email: finance-analytics@acmeco.com
+
 models:
   - name: stg_orders
     description: Staging model for orders with standardized column names

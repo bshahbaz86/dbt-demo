@@ -74,6 +74,10 @@ dbt run
 # Run only the incremental model
 dbt run --select daily_order_metrics
 
+# Run only the full load
+dbt run --select daily_order_metrics --full-refresh
+
+
 # Run tests
 dbt test
 

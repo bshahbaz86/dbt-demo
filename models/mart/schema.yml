@@ -56,6 +56,12 @@ models:
         description: Average discount rate applied across all line items
         tests:
           - not_null
+          - dbt_expectations.expect_column_values_to_be_between:
+              arguments:
+                min_value: 0
+                max_value: 1
+              config:
+                severity: warn
 
       - name: fulfilled_orders
         description: Number of orders with status 'F' (Fulfilled)
@@ -101,3 +107,37 @@ models:
         description: Timestamp when this record was last updated by dbt
         tests:
           - not_null
+
+  - name: fact_daily_order_performance
+    description: >
+      Unpivots daily order metrics into a fact-style table with metric_name/metric_value
+      so downstream dashboards can consume a slim, label/value shape.
+    columns:
+      - name: metric_date
+        description: Date for the metric value
+        tests:
+          - not_null
+      - name: metric_name
+        description: Name of the metric (e.g., total_orders, total_revenue)
+      - name: metric_value
+        description: Numeric value for the metric
+      - name: updated_at
+        description: Timestamp mirrored from the source daily metrics model
+        tests:
+          - not_null
+
+exposures:
+  - name: finance_daily_order_dashboard
+    label: Finance Daily Order Dashboard
+    type: dashboard
+    maturity: high
+    url: https://us-west-2a.online.tableau.com/#/site/acmeco/views/FinanceDailyOrderMetrics
+    description: >
+      Executive dashboard for the finance team showing daily order metrics,
+      revenue trends, and fulfillment performance. Used for month-end close
+      and audit reporting.
+    depends_on:
+      - ref('daily_order_metrics')
+    owner:
+      name: Finance Analytics Team
+      email: finance-analytics@acmeco.com

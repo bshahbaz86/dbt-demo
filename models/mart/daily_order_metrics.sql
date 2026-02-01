@@ -2,7 +2,8 @@
     config(
         materialized='incremental',
         unique_key='metric_date',
-        on_schema_change='fail'
+        on_schema_change='fail',
+        pre_hook="{% if not is_incremental() %}CALL SYSTEM$WAIT(60);{% endif %}"
     )
 }}
 
@@ -59,8 +60,8 @@ daily_metrics as (
         count(distinct customer_key) as unique_customers,
         sum(quantity) as total_quantity_ordered,
         sum(extended_price) as total_extended_price,
-        sum(extended_price * (1 - discount)) as total_discounted_price,
-        sum(extended_price * (1 - discount) * (1 + tax)) as total_revenue,
+        sum({{ finance_line_revenue('extended_price', 'discount', 'tax', include_tax=false) }}) as total_discounted_price,
+        sum({{ finance_line_revenue('extended_price', 'discount', 'tax') }}) as total_revenue,
         avg(extended_price) as avg_extended_price,
         avg(discount) as avg_discount_rate,
         count(distinct case when order_status = 'F' then order_key end) as fulfilled_orders,
@@ -75,7 +76,7 @@ daily_metrics as (
         avg(datediff(day, ship_date, receipt_date)) as avg_days_ship_to_receipt,
         current_timestamp() as updated_at
     from order_details
-    group by order_date
+    {{ dbt_utils.default__group_by(1) }}
 )
 
 select * from daily_metrics

@@ -1,5 +1,11 @@
 
 target/
 dbt_modules/
+dbt_packages/
 logs/
 dbt_internal_packages/
+.DS_Store
+
+# Sensitive files
+**/deploy_key*
+**/*_deploy_key*

@@ -1,8 +1,9 @@
 # Name your project! Project names should contain only lowercase characters
 # and underscores. A good package name should reflect your organization's
 # name or the intended use of these models
-name: 'my_new_project'
+name: 'finance'
 version: '1.0.0'
+config-version: 2
 
 # This setting configures which "profile" dbt uses for this project. For dbt Cloud,
 # you can leave this as "default"
@@ -24,17 +25,19 @@ clean-targets:         # directories to be removed by `dbt clean`
 # Full documentation: https://docs.getdbt.com/docs/configuring-models
 
 models:
-  my_new_project:
-      # Source models - no materialization needed (just references)
+  finance:
+    +group: finance
+    # Source models - no materialization needed (just references)
     source:
-      +enabled: true
+      +access: private
 
-      # Intermediate models - materialized as views for efficient transformations
+    # Intermediate models - materialized as views for efficient transformations
     intermediate:
       +materialized: view
+      +access: private
 
-      # Mart models - materialized as tables/incremental for analytics
+    # Mart models - materialized as tables/incremental for analytics
     mart:
       +materialized: table
-flags:
-  require_generic_test_arguments_property: true
+      +access: public
+
